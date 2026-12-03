@@ -192,3 +192,57 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   background: rgba(60, 10, 20, 0.9);
   color: #ffb3c1;
 }
+
+/* ── Control panel (drawing menu + sliders), floating over the canvas ─────── */
+.controls {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 10;
+  width: 210px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  background: rgba(14, 14, 30, 0.72);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(120, 140, 255, 0.25);
+  border-radius: 12px;
+  box-shadow: 0 0 24px rgba(90, 120, 255, 0.18);
+  color: #cfe3ff;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+}
+.controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.controls input[type="range"] {
+  width: 100%;
+  accent-color: #7c8cff;
+}
+.controls select {
+  width: 100%;
+  padding: 6px 8px;
+  background: #1b1b36;
+  color: #e6ecff;
+  border: 1px solid #3a3a6e;
+  border-radius: 8px;
+  font: inherit;
+}
+/* The hue slider's track shows the whole color wheel it turns through. */
+.controls input.hue-slider {
+  appearance: none;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(to right, red, yellow, lime, cyan, blue, magenta, red);
+}
+.controls input.hue-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px #fff;
+}
